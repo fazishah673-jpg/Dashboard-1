@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+  overflow-x:hidden;
+  padding:20px;
+}
+
+/* ANIMATION */
+
+.bg{
+  position:fixed;
+  width:200%;
+  height:200%;
+  top:-50%;
+  left:-50%;
+  background:
+  radial-gradient(circle,#ffffff25 8%,transparent 8%);
+  background-size:40px 40px;
+  animation:move 15s linear infinite;
+  z-index:-1;
+}
+
+@keyframes move{
+  0%{
+    transform:translate(0,0);
+  }
+  100%{
+    transform:translate(50px,50px);
+  }
+}
+
+.container{
+  width:100%;
+  max-width:400px;
+  margin:auto;
+  margin-top:40px;
+}
+
+/* LOGIN */
+
+.login-box{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  color:white;
+  animation:show 0.6s ease;
+}
+
+@keyframes show{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.logo{
+  text-align:center;
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.input-box{
+  margin-bottom:18px;
+}
+
+.input-box input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+
+.input-box input::placeholder{
+  color:#ddd;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:#2563eb;
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#1d4ed8;
+  transform:scale(1.03);
+}
+
+#msg{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+  display:none;
+  color:white;
+}
+
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.label{
+  font-size:14px;
+  color:#ddd;
+  margin-bottom:8px;
+}
+
+.value{
+  font-size:26px;
+  font-weight:bold;
+}
+
+.balance{
+  color:#00ff95;
+}
+
+.plan-box{
+  margin-top:15px;
+  padding:15px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.08);
+}
+
+.plan-box h3{
+  margin-bottom:10px;
+}
+
+.timer{
+  margin-top:12px;
+  font-size:22px;
+  color:#ffd54f;
+  font-weight:bold;
+}
+
+.buy-btn{
+  margin-top:15px;
+}
+
+.withdraw-btn{
+  background:#00c853;
+  margin-top:15px;
+}
+
+.withdraw-btn:hover{
+  background:#00a844;
+}
+
+.history{
+  margin-top:10px;
+  font-size:13px;
+  color:#ccc;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+<!-- LOGIN -->
+
+<div class="login-box" id="loginPage">
+
+<div class="logo">💎</div>
+
+<h2>User Login</h2>
+
+<div class="input-box">
+<input type="text" id="number" placeholder="Enter Number">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Enter Password">
+</div>
+
+<button onclick="login()">
+Login
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<div class="card">
+
+<div class="label">USER ID</div>
+
+<div class="value" id="userId">
+USR000000
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="label">BALANCE</div>
+
+<div class="value balance" id="balance">
+Rs 0
+</div>
+
+<div class="history" id="profitHistory">
+No profit yet
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="label">ACTIVE PLAN</div>
+
+<div class="plan-box">
+
+<h3>Gold Plan</h3>
+
+<p>Investment: Rs 1500</p>
+
+<p>Profit: 10%</p>
+
+<p>Duration: 1 Minute Test</p>
+
+<div class="timer" id="timer">
+00:00:00
+</div>
+
+<button class="buy-btn" onclick="buyPlan()">
+Buy Plan
+</button>
+
+</div>
+
+<button class="withdraw-btn" onclick="withdrawal()">
+Withdrawal
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/*
+
+LOGIN DATA
+
+CHANGE THESE
+YOUR REAL USERS
+
+*/
+
+const users = [
+
+{
+number:"03001234567",
+password:"1234",
+userId:"USR63094439",
+balance:5000
+},
+
+{
+number:"03112223344",
+password:"1111",
+userId:"USR77889900",
+balance:12000
+}
+
+];
+
+let currentUser = null;
+
+let balance = 0;
+
+/* LOGIN */
+
+function login(){
+
+let number =
+document.getElementById("number").value;
+
+let password =
+document.getElementById("password").value;
+
+let foundUser =
+users.find(user =>
+user.number === number &&
+user.password === password
+);
+
+if(foundUser){
+
+currentUser = foundUser;
+
+balance = foundUser.balance;
+
+localStorage.setItem(
+"currentUser",
+JSON.stringify(foundUser)
+);
+
+document.getElementById("loginPage")
+.style.display="none";
+
+document.getElementById("dashboard")
+.style.display="block";
+
+document.getElementById("userId")
+.innerHTML = foundUser.userId;
+
+document.getElementById("balance")
+.innerHTML = "Rs " + balance;
+
+loadTimer();
+
+}else{
+
+document.getElementById("msg")
+.innerHTML = "Invalid Login";
+
+}
+
+}
+
+/* BUY PLAN */
+
+function buyPlan(){
+
+if(localStorage.getItem("planEnd")){
+
+alert("Plan Already Running");
+
+return;
+
+}
+
+/*
+
+1 MINUTE TEST TIMER
+
+REAL TIMER:
+24*60*60*1000
+
+*/
+
+let endTime =
+Date.now() + (1*60*1000);
+
+localStorage.setItem(
+"planEnd",
+endTime
+);
+
+startTimer();
+
+}
+
+/* START TIMER */
+
+function startTimer(){
+
+let timerInterval =
+setInterval(()=>{
+
+let end =
+localStorage.getItem("planEnd");
+
+if(!end){
+
+clearInterval(timerInterval);
+
+return;
+
+}
+
+let distance =
+end - Date.now();
+
+if(distance <= 0){
+
+clearInterval(timerInterval);
+
+document.getElementById("timer")
+.innerHTML = "Completed";
+
+localStorage.removeItem("planEnd");
+
+addProfit();
+
+return;
+
+}
+
+let hours =
+Math.floor((distance % (1000*60*60*24))
+/ (1000*60*60));
+
+let minutes =
+Math.floor((distance % (1000*60*60))
+/ (1000*60));
+
+let seconds =
+Math.floor((distance % (1000*60))
+/ 1000);
+
+document.getElementById("timer")
+.innerHTML =
+hours + ":" +
+minutes + ":" +
+seconds;
+
+},1000);
+
+}
+
+/* LOAD TIMER */
+
+function loadTimer(){
+
+let end =
+localStorage.getItem("planEnd");
+
+if(end){
+
+startTimer();
+
+}
+
+}
+
+/* ADD PROFIT */
+
+function addProfit(){
+
+let profit =
+balance * 0.10;
+
+balance += profit;
+
+document.getElementById("balance")
+.innerHTML =
+"Rs " + balance.toFixed(0);
+
+document.getElementById("profitHistory")
+.innerHTML =
+"+ Rs " + profit.toFixed(0) +
+" Profit Added";
+
+}
+
+/* WITHDRAWAL */
+
+function withdrawal(){
+
+alert(
+"Withdrawal Request Sent"
+);
+
+}
+
+</script>
+
+</body>
+</html>
